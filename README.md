@@ -50,7 +50,8 @@ ant auth login            # or set ANTHROPIC_API_KEY
 npm run session -- briefs/first-light.md
 ```
 
-Options: `--model` (default `claude-opus-5-5`), `--effort`
+Options: `--model` (default `claude-opus-5-5`; `claude-haiku-5-5` is far
+cheaper for trying things out), `--effort`
 (`low` to `max`, default `high`), `--width` and `--height` (default
 1200 × 900), `--seed`, `--paper`, `--max-turns` (default 80).
 

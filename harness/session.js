@@ -15,6 +15,9 @@ import { withText } from "./png.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LOOK_MAX_SIDE = 1600;
+const FALLBACK_MODELS = new Set([
+  "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1",
+]);
 
 const SYSTEM = `You are making a picture by hand, one mark at a time.
 
@@ -156,8 +159,11 @@ export async function runSession({
         tools: TOOLS,
         messages,
         cache_control: { type: "ephemeral" },
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        // If the model declines, the API hands the turn to another model;
+        // the signature then names both. Only some models offer this.
+        ...(FALLBACK_MODELS.has(model)
+          ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }
+          : {}),
       });
 
       let message;
