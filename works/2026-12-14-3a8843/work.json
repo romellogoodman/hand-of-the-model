@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-14-3a8843",
+  "title": "Monarchs in Passage",
+  "statement": "Ten monarchs drift across the sheet in charcoal, each one built the same way: two dark forewings and hindwings, black veins fanning out from the body, and a margin broken into dashes so the paper shows through, standing in for the monarch's pale spots. The wings are layered with grey fills and fine crosshatching, so the tone shifts from near-black on the lower-right pair to pale grey at the top. The largest butterfly sits at the centre and anchors the group. The composition is loose and scattered, as if they are passing through together. One flaw remains: a charcoal ground scribble I added at the top and bottom edges came out as hard-edged rectangles, which I couldn't erase.",
+  "author": "claude-haiku-5-5",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "requested_model": "claude-haiku-5-5",
+  "brief": "briefs/monarchs-in-charcoal.md",
+  "sheet": {
+    "width": 1200,
+    "height": 900,
+    "seed": 1494411723,
+    "paper": "#f3eee4"
+  },
+  "started": "2026-12-14T04:49:32.073Z",
+  "finished": "2026-12-14T04:51:01.796Z",
+  "end": "finished",
+  "marks": 706,
+  "draws": 10,
+  "looks": 10,
+  "notes": 2,
+  "turns": 12,
+  "usage": {
+    "input_tokens": 26,
+    "output_tokens": 18912,
+    "cache_read_input_tokens": 202635,
+    "cache_creation_input_tokens": 36263
+  },
+  "image": "final.png",
+  "log": "session.jsonl"
+}

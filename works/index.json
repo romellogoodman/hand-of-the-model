@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-14-3a8843",
+    "title": "Monarchs in Passage",
+    "author": "claude-haiku-5-5",
+    "finished": "2026-12-14T04:51:01.796Z",
+    "marks": 706,
+    "sheet": {
+      "width": 1200,
+      "height": 900,
+      "seed": 1494411723,
+      "paper": "#f3eee4"
+    }
+  },
+  {
     "id": "2026-12-14-f9fcae",
     "title": "The Lake Before the Sun",
     "author": "claude-opus-5-5",

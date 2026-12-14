@@ -16,6 +16,8 @@ reference for people reading the logs.
   and `noise` are seeded, so a session can be replayed exactly.
 - Paint dries between draws: watercolor fills in the same `draw` bleed into
   each other, fills in different `draw`s layer like glazes.
+- Your code doesn't carry over: variables and functions defined in one `draw`
+  are gone in the next. Define a helper in the same `draw` that uses it.
 - Brush state (current brush, fill, hatch, field) carries over between draws
   — set what you need at the top of each `draw` to be sure.
 - Code must be synchronous: no `await`, no image brushes, no loading files.
@@ -125,6 +127,8 @@ brush.set("dry-reed", "#3a2d22", 1);
 
 ## Notes from use
 
+- `fill` is always watercolor, even with a charcoal stroke. For tone in a dry
+  medium, use `hatch` or `mass` with that brush instead.
 - `fill` without `noStroke()` also draws the outline in the current brush.
 - Watercolor `fill` is slow on very large shapes; layer several modest ones.
 - Low opacity (40–90) and several layers read better than one opaque fill.
