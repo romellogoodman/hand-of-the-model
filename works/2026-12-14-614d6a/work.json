@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-14-614d6a",
+  "title": "First Light, Before the Sun",
+  "statement": "A pre-dawn landscape built from translucent watercolor layers. The sky moves from deep indigo at the top, through a dusky rose band, to a warm, nearly bare glow over the far ridge on the right, where the sun is about to rise. Blue-grey hills step down toward a low horizon, with a row of dark cypresses on the right and their faint reflections in the still water below. The lower edge dissolves into pale, misty water with a few horizontal ripples, and the bare paper shows through at the horizon glow and along the bottom.",
+  "author": "claude-haiku-5-5",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "requested_model": "claude-haiku-5-5",
+  "brief": "briefs/first-light.md",
+  "sheet": {
+    "width": 1200,
+    "height": 900,
+    "seed": 2049329755,
+    "paper": "#f3eee4"
+  },
+  "started": "2026-12-14T04:43:15.873Z",
+  "finished": "2026-12-14T04:43:52.595Z",
+  "end": "finished",
+  "marks": 104,
+  "draws": 6,
+  "looks": 6,
+  "notes": 2,
+  "turns": 9,
+  "usage": {
+    "input_tokens": 20,
+    "output_tokens": 5612,
+    "cache_read_input_tokens": 78130,
+    "cache_creation_input_tokens": 18010
+  },
+  "image": "final.png",
+  "log": "session.jsonl"
+}

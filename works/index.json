@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "2026-12-14-614d6a",
+    "title": "First Light, Before the Sun",
+    "author": "claude-haiku-5-5",
+    "finished": "2026-12-14T04:43:52.595Z",
+    "marks": 104,
+    "sheet": {
+      "width": 1200,
+      "height": 900,
+      "seed": 2049329755,
+      "paper": "#f3eee4"
+    }
+  }
+]
