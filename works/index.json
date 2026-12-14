@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-14-f9fcae",
+    "title": "The Lake Before the Sun",
+    "author": "claude-opus-5-5",
+    "finished": "2026-12-14T04:48:16.083Z",
+    "marks": 341,
+    "sheet": {
+      "width": 1200,
+      "height": 900,
+      "seed": 546293643,
+      "paper": "#f3eee4"
+    }
+  },
+  {
     "id": "2026-12-14-614d6a",
     "title": "First Light, Before the Sun",
     "author": "claude-haiku-5-5",
