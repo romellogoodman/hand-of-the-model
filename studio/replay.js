@@ -12,26 +12,27 @@ const end = log.find((e) => e.type === "end");
 const SHOWN = new Set(["thought", "say", "note", "draw", "look", "error", "fallback", "end"]);
 const steps = log.filter((e) => SHOWN.has(e.type));
 
-// ---- header and about ----
+// ---- the work ----
 document.title = `${end?.title ?? id} · hand-of-the-model`;
-$("title").textContent = end
-  ? `${end.title} — ${end.signature.author}, session ${id}`
-  : `Session ${id} (unfinished)`;
+$("title").textContent = end?.title ?? "Unfinished session";
+$("byline").textContent = end ? `${end.signature.author}` : session.model;
+$("brief").textContent = session.brief.text;
 
-const about = $("about");
-const brief = document.createElement("p");
-brief.className = "brief";
-brief.textContent = session.brief.text;
-const facts = document.createElement("p");
-facts.textContent = [
-  `${session.sheet.width} × ${session.sheet.height}`,
-  `seed ${session.sheet.seed}`,
-  end ? `${end.marks} marks · ${end.draws} draws · ${end.looks} looks` : null,
-  end ? `ended: ${end.reason}` : null,
-].filter(Boolean).join(" · ");
-const h = document.createElement("h2");
-h.textContent = "Brief";
-about.append(h, brief, facts);
+const facts = [
+  ["Session", id],
+  ["Sheet", `${session.sheet.width} × ${session.sheet.height}`],
+  ["Seed", session.sheet.seed],
+  ...(end
+    ? [["Marks", end.marks], ["Draws", end.draws], ["Looks", end.looks], ["Ended", end.reason]]
+    : []),
+];
+for (const [k, v] of facts) {
+  const dt = document.createElement("dt");
+  dt.textContent = k;
+  const dd = document.createElement("dd");
+  dd.textContent = v;
+  $("facts").append(dt, dd);
+}
 
 // ---- the record ----
 const LABELS = {
@@ -41,13 +42,13 @@ const LABELS = {
 const items = steps.map((e, i) => {
   const li = document.createElement("li");
   li.className = `event ${e.type}${e.type === "draw" && !e.ok ? " error" : ""}`;
-  const kind = document.createElement("div");
-  kind.className = "kind";
+  const kind = document.createElement("span");
+  kind.className = "label";
   let label = LABELS[e.type];
   const marks = (n) => `${n} mark${n === 1 ? "" : "s"}`;
   if (e.type === "draw") label += e.ok ? ` · ${marks(e.marks)}` : e.voided ? " · voided" : " · error";
   if (e.type === "look") label += ` · ${marks(e.marks)} on the sheet`;
-  if (e.type === "end") label += ` · ${e.reason}`;
+  if (e.type === "end") label = "signed";
   kind.textContent = label;
   li.append(kind);
 
@@ -55,8 +56,8 @@ const items = steps.map((e, i) => {
     e.type === "thought" || e.type === "say" || e.type === "note" ? e.text
     : e.type === "error" ? e.error
     : e.type === "fallback" ? `${e.from} declined; ${e.to} continued`
-    : e.type === "end" ? `${e.title}\n\n${e.statement}`
-    : e.type === "draw" && !e.ok ? e.error.split("\n")[0]
+    : e.type === "end" ? `${e.title} — ${e.signature.author}`
+    : e.type === "draw" && !e.ok ? e.error.split("\n")[0].replace(/^Error: /, "")
     : null;
   if (body) {
     const p = document.createElement("p");
@@ -97,7 +98,7 @@ async function freshSheet() {
 
 function fit() {
   if (!iframe) return;
-  const pad = 40;
+  const pad = 64;
   const s = Math.min(
     (frame.clientWidth - pad) / session.sheet.width,
     (frame.clientHeight - pad) / session.sheet.height,
@@ -135,7 +136,9 @@ function render() {
   $("pos").textContent = `${pos} / ${steps.length}`;
   $("back").disabled = pos === 0;
   $("next").disabled = pos === steps.length;
-  frame.classList.toggle("looking", steps[pos - 1]?.type === "look");
+  const looking = steps[pos - 1]?.type === "look";
+  frame.classList.toggle("stage--looking", looking);
+  $("caption").textContent = looking ? "The model looks" : "";
 }
 
 function seek(target) {
@@ -148,20 +151,30 @@ function seek(target) {
   return queue;
 }
 
+let speedMs = 900;
+for (const b of $("speed").querySelectorAll("button")) {
+  b.addEventListener("click", () => {
+    speedMs = Number(b.dataset.ms);
+    for (const o of $("speed").querySelectorAll("button")) o.classList.toggle("btn--on", o === b);
+  });
+}
+
 let playing = false;
 async function play() {
   playing = true;
   $("play").textContent = "Pause";
+  $("play").classList.add("btn--on");
   if (pos === steps.length) await seek(0);
   while (playing && pos < steps.length) {
     await seek(pos + 1);
-    await new Promise((r) => setTimeout(r, Number($("speed").value)));
+    await new Promise((r) => setTimeout(r, speedMs));
   }
   pause();
 }
 function pause() {
   playing = false;
   $("play").textContent = "Play";
+  $("play").classList.remove("btn--on");
 }
 
 $("play").addEventListener("click", () => (playing ? pause() : play()));
@@ -169,7 +182,7 @@ $("next").addEventListener("click", () => { pause(); seek(pos + 1); });
 $("back").addEventListener("click", () => { pause(); seek(pos - 1); });
 scrub.addEventListener("change", () => { pause(); seek(Number(scrub.value)); });
 addEventListener("keydown", (e) => {
-  if (e.target.closest("input, select, textarea")) return;
+  if (e.target.closest("input, textarea")) return;
   if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); }
   if (e.key === "ArrowRight") { pause(); seek(pos + 1); }
   if (e.key === "ArrowLeft") { pause(); seek(pos - 1); }

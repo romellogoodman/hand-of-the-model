@@ -4,31 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Replay · hand-of-the-model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/studio/studio.css">
 </head>
 <body>
-<header class="top">
-  <h1><a href="/studio/">hand-of-the-model</a></h1>
-  <p id="title"></p>
-</header>
-<div class="replay">
-  <section class="stage">
-    <div class="frame" id="frame"></div>
-    <div class="controls">
-      <button id="back" title="Step back (←)">◀</button>
-      <button id="play" title="Play / pause (space)">Play</button>
-      <button id="next" title="Step forward (→)">▶</button>
-      <input id="scrub" type="range" min="0" value="0" aria-label="Position in the session">
-      <span class="pos" id="pos"></span>
-      <select id="speed" aria-label="Speed">
-        <option value="2400">Slow</option>
-        <option value="900" selected>Normal</option>
-        <option value="250">Fast</option>
-      </select>
-    </div>
-  </section>
+<div class="studio">
+  <aside class="side">
+    <a class="side__back label" href="/studio/">← All works</a>
+
+    <section class="side__section">
+      <h1 class="side__title" id="title"></h1>
+      <p class="muted" id="byline"></p>
+    </section>
+
+    <section class="side__section">
+      <span class="label">Brief</span>
+      <p class="side__brief" id="brief"></p>
+    </section>
+
+    <section class="side__section">
+      <span class="label">Session</span>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <div class="side__spacer"></div>
+
+    <section class="side__section">
+      <span class="label">Replay</span>
+      <div class="transport">
+        <button class="btn" id="back" title="Step back (←)">Back</button>
+        <button class="btn" id="play" title="Play / pause (space)">Play</button>
+        <button class="btn" id="next" title="Step forward (→)">Next</button>
+      </div>
+      <label class="scrub">
+        <input id="scrub" type="range" min="0" value="0" aria-label="Position in the session">
+        <span id="pos"></span>
+      </label>
+      <div class="speed" id="speed">
+        <button class="btn" data-ms="2400">Slow</button>
+        <button class="btn btn--on" data-ms="900">Normal</button>
+        <button class="btn" data-ms="250">Fast</button>
+      </div>
+    </section>
+  </aside>
+
+  <main class="stage" id="frame">
+    <span class="stage__caption label muted" id="caption"></span>
+  </main>
+
   <aside class="record">
-    <div class="about" id="about"></div>
     <ol id="events"></ol>
   </aside>
 </div>

@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hand-of-the-model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/studio/studio.css">
 </head>
 <body>
-<header class="top">
-  <h1>hand-of-the-model</h1>
-  <p>Drawings and paintings made by language models, one mark at a time.</p>
+<header class="bar">
+  <span class="label">hand-of-the-model</span>
+  <span class="label muted" id="count"></span>
 </header>
 <main id="works" class="works"></main>
 <script type="module">
@@ -19,25 +22,28 @@
     works = await (await fetch("/works/index.json")).json();
   } catch {}
 
+  document.getElementById("count").textContent =
+    `${works.length} work${works.length === 1 ? "" : "s"}`;
+
   if (!works.length) {
     main.className = "empty";
-    main.innerHTML = `<p>No finished works yet.</p>
-      <p>Run a session with <code>npm run session -- briefs/first-light.md</code>, then reload.</p>`;
+    main.innerHTML = `<p>No works yet.</p>
+      <p class="muted">Run a session with <code>npm run session -- briefs/first-light.md</code>, then reload.</p>`;
   }
 
   for (const w of works) {
     const a = document.createElement("a");
     a.className = "work";
     a.href = `/studio/replay.html?id=${encodeURIComponent(w.id)}`;
-    const img = document.createElement("img");
-    img.src = `/works/${w.id}/final.png`;
-    img.alt = w.title;
-    img.loading = "lazy";
-    const h = document.createElement("h2");
-    h.textContent = w.title;
-    const p = document.createElement("p");
-    p.textContent = `${w.author} · ${w.marks} marks · ${w.finished.slice(0, 10)}`;
-    a.append(img, h, p);
+    a.innerHTML = `
+      <div class="work__image"><img loading="lazy"></div>
+      <div class="work__title"></div>
+      <div class="work__meta label muted"><span class="by"></span><span class="n"></span></div>`;
+    a.querySelector("img").src = `/works/${w.id}/final.png`;
+    a.querySelector("img").alt = w.title;
+    a.querySelector(".work__title").textContent = w.title;
+    a.querySelector(".by").textContent = w.author;
+    a.querySelector(".n").textContent = `${w.marks} marks`;
     main.append(a);
   }
 </script>
