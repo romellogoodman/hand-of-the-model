@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay · hand-of-the-model</title>
+<link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+<header class="top">
+  <h1><a href="/studio/">hand-of-the-model</a></h1>
+  <p id="title"></p>
+</header>
+<div class="replay">
+  <section class="stage">
+    <div class="frame" id="frame"></div>
+    <div class="controls">
+      <button id="back" title="Step back (←)">◀</button>
+      <button id="play" title="Play / pause (space)">Play</button>
+      <button id="next" title="Step forward (→)">▶</button>
+      <input id="scrub" type="range" min="0" value="0" aria-label="Position in the session">
+      <span class="pos" id="pos"></span>
+      <select id="speed" aria-label="Speed">
+        <option value="2400">Slow</option>
+        <option value="900" selected>Normal</option>
+        <option value="250">Fast</option>
+      </select>
+    </div>
+  </section>
+  <aside class="record">
+    <div class="about" id="about"></div>
+    <ol id="events"></ol>
+  </aside>
+</div>
+<script type="module" src="/studio/replay.js"></script>
+</body>
+</html>

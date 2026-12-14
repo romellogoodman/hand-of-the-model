@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hand-of-the-model</title>
+<link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+<header class="top">
+  <h1>hand-of-the-model</h1>
+  <p>Drawings and paintings made by language models, one mark at a time.</p>
+</header>
+<main id="works" class="works"></main>
+<script type="module">
+  const main = document.getElementById("works");
+  let works = [];
+  try {
+    works = await (await fetch("/works/index.json")).json();
+  } catch {}
+
+  if (!works.length) {
+    main.className = "empty";
+    main.innerHTML = `<p>No finished works yet.</p>
+      <p>Run a session with <code>npm run session -- briefs/first-light.md</code>, then reload.</p>`;
+  }
+
+  for (const w of works) {
+    const a = document.createElement("a");
+    a.className = "work";
+    a.href = `/studio/replay.html?id=${encodeURIComponent(w.id)}`;
+    const img = document.createElement("img");
+    img.src = `/works/${w.id}/final.png`;
+    img.alt = w.title;
+    img.loading = "lazy";
+    const h = document.createElement("h2");
+    h.textContent = w.title;
+    const p = document.createElement("p");
+    p.textContent = `${w.author} · ${w.marks} marks · ${w.finished.slice(0, 10)}`;
+    a.append(img, h, p);
+    main.append(a);
+  }
+</script>
+</body>
+</html>
