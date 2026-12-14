@@ -46,7 +46,7 @@ Needs Node 22 or later.
 ```sh
 npm install
 npx playwright install chromium
-ant auth login            # or set ANTHROPIC_API_KEY
+ant auth login            # or put ANTHROPIC_API_KEY in .env
 npm run session -- briefs/first-light.md
 ```
 

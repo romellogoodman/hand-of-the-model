@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "session": "node harness/cli.js",
+    "session": "node --env-file-if-exists=.env harness/cli.js",
     "studio": "node studio/serve.js",
     "check": "node --test harness/test/"
   },
